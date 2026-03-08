@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste of the Philippines - Filipino Food Community</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-utensils"></i> Taste of the Philippines
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#featured">Featured</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#about">About</a></li>
+            <li id="auth-btn"><button onclick="openLoginModal()">Login / Sign Up</button></li>
+            <li id="user-display" style="display:none;">
+                <span id="username"></span>
+                <button onclick="logout()">Logout</button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover the Flavors of the Philippines</h1>
+            <p>Explore, cook, and share Filipino recipes with the community.</p>
+            <a href="#featured" class="cta-btn">Explore Recipes</a>
+        </div>
+    </header>
+
+    <!-- Featured Filipino Dishes -->
+    <section id="featured" class="container">
+        <h2>Featured Filipino Dishes</h2>
+        <div class="recipe-grid">
+            <div class="recipe-card">
+                <img src="https://images.unsplash.com/photo-1626508035297-003218866963?auto=format&fit=crop&w=600&q=80" alt="Chicken Adobo">
+                <div class="card-content">
+                    <h3>Chicken Adobo</h3>
+                    <p>The national dish. Marinated in vinegar, soy sauce, garlic, and peppercorns.</p>
+                    <button class="view-btn" onclick="viewRecipe('adobo')">View Recipe</button>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b485c?auto=format&fit=crop&w=600&q=80" alt="Sinigang">
+                <div class="card-content">
+                    <h3>Sinigang na Baboy</h3>
+                    <p>A sour and savory tamarind soup with pork and fresh vegetables.</p>
+                    <button class="view-btn" onclick="viewRecipe('sinigang')">View Recipe</button>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="https://images.unsplash.com/photo-1599354607480-48b8b7445243?auto=format&fit=crop&w=600&q=80" alt="Lechon">
+                <div class="card-content">
+                    <h3>Lechon</h3>
+                    <p>Roasted whole pig with crispy skin and tender meat.</p>
+                    <button class="view-btn" onclick="viewRecipe('lechon')">View Recipe</button>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="https://images.unsplash.com/photo-1606471191009-63994c53433b?auto=format&fit=crop&w=600&q=80" alt="Pancit">
+                <div class="card-content">
+                    <h3>Pancit Canton</h3>
+                    <p>Stir-fried noodles with vegetables, meat, and savory sauce.</p>
+                    <button class="view-btn" onclick="viewRecipe('pancit')">View Recipe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Recipes Section -->
+    <section id="community" class="container">
+        <div class="section-header">
+            <h2>Community Recipes</h2>
+            <button id="submit-btn" class="cta-btn" onclick="openSubmitModal()">+ Submit Your Dish</button>
+        </div>
+        <div id="community-grid" class="recipe-grid">
+            <!-- Community recipes will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeRecipeModal()">&times;</span>
+            <div id="recipe-detail">
+                <!-- Recipe details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Signup Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2 id="auth-title">Welcome Back</h2>
+            <form id="auth-form">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="cta-btn" id="auth-submit-btn">Login</button>
+                <p>Don't have an account? <a href="#" onclick="toggleAuthMode()">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Submit Recipe Modal -->
+    <div id="submit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSubmitModal()">&times;</span>
+            <h2>Share Your Recipe</h2>
+            <form id="recipe-form">
+                <input type="text" id="r-name" placeholder="Dish Name" required>
+                <select id="r-category">
+                    <option value="Main Dish">Main Dish</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Street Food">Street Food</option>
+                    <option value="Drink">Drink</option>
+                    <option value="Appetizer">Appetizer</option>
+                </select>
+                <textarea id="r-desc" placeholder="Short Description" rows="3" required></textarea>
+                <textarea id="r-instructions" placeholder="Cooking Instructions" rows="5" required></textarea>
+                <input type="text" id="r-image" placeholder="Image URL (Optional)">
+                <button type="submit" class="cta-btn">Submit Recipe</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Comments Modal -->
+    <div id="comments-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCommentsModal()">&times;</span>
+            <h3>Comments</h3>
+            <div id="comments-list"></div>
+            <form id="comment-form" style="margin-top: 20px;">
+                <textarea id="comment-text" placeholder="Write a comment..." rows="3" required></textarea>
+                <button type="submit" class="cta-btn">Post Comment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Taste of the Philippines</h3>
+                <p>Connecting food lovers through the rich flavors of Filipino cuisine.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#featured">Recipes</a></li>
+                    <li><a href="#community">Community</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>About Filipino Food</h3>
+                <p>Filipino cuisine is a blend of Southeast Asian, Spanish, Chinese, and American influences, creating unique and delicious dishes.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Taste of the Philippines. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
